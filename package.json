@@ -1,0 +1,50 @@
+{
+  "name": "@wefterjs/push-notification",
+  "version": "1.2.0-beta.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./plugin.json": "./plugin.json",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "plugin.json",
+    "android",
+    "ios",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "pnpm build && vitest run"
+  },
+  "peerDependencies": {
+    "@wefterjs/core": "^1.0.0",
+    "@wefterjs/notifications": ">=1.2.0-0 <2"
+  },
+  "devDependencies": {
+    "@wefterjs/core": "^1.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.9"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wefters/Plugins.git",
+    "directory": "PushNotification"
+  },
+  "license": "MIT",
+  "author": "Sandip Ghimire",
+  "homepage": "https://github.com/Wefters/Plugins#readme",
+  "bugs": {
+    "url": "https://github.com/Wefters/Plugins/issues"
+  }
+}

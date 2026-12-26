@@ -1,0 +1,54 @@
+{
+  "name": "push-notification",
+  "manifestVersion": 6,
+  "wefter": ">=1.1.0-0 <2",
+  "platforms": ["android", "ios"],
+  "requires": ["notifications"],
+  "permissions": {
+    "android": ["android.permission.INTERNET"],
+    "ios": {}
+  },
+  "nativeDependencies": {
+    "android": {
+      "gradle": [
+        { "platform": "com.google.firebase:firebase-bom:35.3.0" },
+        "com.google.firebase:firebase-messaging",
+        "com.google.firebase:firebase-installations"
+      ],
+      "gradlePlugins": [{ "id": "com.google.gms.google-services", "version": "4.4.4" }]
+    }
+  },
+  "requiredFiles": {
+    "android": ["google-services.json"]
+  },
+  "android": {
+    "manifestEntries": [
+      {
+        "type": "service",
+        "name": ".PushNotificationService",
+        "exported": false,
+        "intentFilters": [{ "action": "com.google.firebase.MESSAGING_EVENT" }]
+      }
+    ],
+    "metaData": [
+      { "name": "firebase_messaging_auto_init_enabled", "value": "false" },
+      { "name": "firebase_messaging_installation_id_enabled", "value": "true" },
+      {
+        "name": "com.google.firebase.messaging.default_notification_icon",
+        "resource": "@drawable/wefter_notification_icon"
+      },
+      {
+        "name": "com.google.firebase.messaging.default_notification_color",
+        "resource": "@color/wefter_notification_color"
+      },
+      { "name": "com.google.firebase.messaging.default_notification_channel_id", "value": "default" }
+    ]
+  },
+  "ios": {
+    "entitlements": { "aps-environment": "development" },
+    "infoPlist": { "UIBackgroundModes": ["remote-notification"] }
+  },
+  "methods": ["register", "unregister"],
+  "hooks": [],
+  "events": ["push-notification:target", "push-notification:message"]
+}
