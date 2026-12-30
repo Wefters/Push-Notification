@@ -49,6 +49,23 @@
     "infoPlist": { "UIBackgroundModes": ["remote-notification"] }
   },
   "methods": ["register", "unregister"],
+  "doctor": [
+    {
+      "type": "nativeFile",
+      "platform": "android",
+      "file": "google-services.json",
+      "label": "Firebase file",
+      "validator": "googleServices",
+      "fix": "download google-services.json from the Firebase console and add it to \"nativeFiles\": { \"android\": [...] }"
+    },
+    {
+      "type": "entitlement",
+      "key": "aps-environment",
+      "label": "iOS push entitlement",
+      "detail": "the App ID {bundleId} also needs Push Notifications turned on in the Apple Developer account",
+      "fix": "remove \"aps-environment\": null from \"ios.entitlements\" in wefter.config.json"
+    }
+  ],
   "hooks": [],
   "events": ["push-notification:target", "push-notification:message"]
 }
